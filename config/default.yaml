@@ -1,0 +1,52 @@
+# Default configuration for custom GoT use case integration
+#
+# Copy this file and modify for your specific problem domain.
+
+# Language model settings
+language_model:
+  # Backend: "chatgpt" or "llama" (requires local GPU)
+  backend: "chatgpt"
+  # Model name key matching config_template.json
+  model_name: "chatgpt"
+  # Path to the GoT language model config JSON
+  config_path: "config/model_config.json"
+  # Whether to cache LM responses (useful during development)
+  cache: false
+
+# Problem settings
+problem:
+  # Name of the custom use case (used for output directory naming)
+  name: "summarization"
+  # Reasoning approaches to benchmark
+  methods:
+    - "io"
+    - "cot"
+    - "tot"
+    - "got"
+  # Maximum LLM API budget in USD per sample
+  budget: 5.0
+
+# Data settings
+data:
+  # Path to the dataset file (CSV or JSON)
+  path: "examples/summarization/data/samples.csv"
+  # Column or key containing the input text
+  input_field: "text"
+  # Column or key containing ground truth (if available)
+  ground_truth_field: "summary"
+  # Sample IDs to evaluate (list of integers, or null for all)
+  sample_ids: null
+
+# Scoring settings
+scoring:
+  # "local" for programmatic scoring, "llm" for LLM-based scoring
+  mode: "local"
+  # For KeepBestN: whether higher scores are better
+  higher_is_better: false
+
+# Output settings
+output:
+  # Base directory for results
+  results_dir: "results"
+  # Whether to generate comparison plots
+  plot: true

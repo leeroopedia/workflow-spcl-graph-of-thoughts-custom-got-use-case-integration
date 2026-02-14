@@ -1,0 +1,5 @@
+graph_of_thoughts @ git+https://github.com/spcl/graph-of-thoughts.git
+openai>=1.0.0
+backoff>=2.2.1
+pyyaml>=6.0
+matplotlib>=3.7.0
